@@ -17,7 +17,7 @@ def extract_text_from_pdf(pdf_file):
 
 st.set_page_config(page_title="Resume Screener AI", page_icon="🚀", layout="wide")
 
-# --- AZHAGANA DESIGN ---
+# --- BEAUTIFUL DESIGN ---
 st.markdown("""
 <style>
 .main { background: linear-gradient(135deg, #F8F9FF 0%, #FFF5F5 100%); }
@@ -43,7 +43,7 @@ st.markdown("---")
 
 if st.button("✨ Analyse My Resume Now"):
     if uploaded_file is not None and job_description:
-        with st.spinner(" analysing... Please wait..."):
+        with st.spinner("Analysing... Please wait..."):
             resume_text = extract_text_from_pdf(uploaded_file)
             prompt = f"""
             You are an expert HR Recruiter. Analyse this resume against job description.
@@ -52,7 +52,7 @@ if st.button("✨ Analyse My Resume Now"):
             Provide: 1. Match Percentage 2. Strengths 3. Missing Skills 4. Suggestions 5. Final Verdict
             Use simple professional English.
             """
-            # Idhu dhan correct model da - 3.8-flash mattum
+            # Using Gemini 3.8 Flash model
             try:
                 response = client.models.generate_content(
                     model="gemini-3.8-flash",
@@ -63,7 +63,7 @@ if st.button("✨ Analyse My Resume Now"):
                 st.write(response.text)
             except Exception as e:
                 if "503" in str(e):
-                    st.error("⚠️ Google server busy ah irukku da, 1 min kalichu thirumba try pannu da!")
+                    st.error("⚠️ Google server is busy. Please try again in 1 minute!")
                 else:
                     st.error(f"Error: {e}")
     else:
